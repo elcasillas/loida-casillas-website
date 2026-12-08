@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "loida-casillas-website",
+  "account_id": "54e5cb8c2066084f27e65ea99836e6a0",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true },
+  },
+}
