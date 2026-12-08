@@ -30,11 +30,9 @@ npx wrangler whoami
 npm run deploy
 ```
 
-Authenticate to the Cloudflare account containing the `loida-casillas-website` Worker. Check its existing settings and domain mappings before deployment. Preserve relevant account and routing settings in `wrangler.jsonc`. The intended canonical domain is `loida.casillas.com`. For a Worker Custom Domain, add the following only after verifying the zone and current hostname configuration:
+Authenticate to the Cloudflare account containing the `loida-casillas-website` Worker. The account ID and Worker routes for `loidacasillas.com/*` and `www.loidacasillas.com/*` are tracked in `wrangler.jsonc`. The canonical URL is `https://loidacasillas.com/`. The routes use the hostnames’ existing proxied DNS records; retain those records and the configured routes when deploying. This avoids replacing DNS records managed by the existing hosting setup. Requests are served from the Worker’s static assets, including its custom 404 page.
 
-```json
-"routes": [{ "pattern": "loida.casillas.com", "custom_domain": true }]
-```
+The additional Worker URL is `https://loida-casillas-website.ed-casillas-account.workers.dev/`. Version-specific preview URLs are disabled.
 
 The static assets live in `public/`; no build step or backend database is required. For Cloudflare Workers Builds, connect this GitHub repository, use `npm run check` as the build command and `npm run deploy` as the deploy command. Do not commit credentials.
 
@@ -51,4 +49,4 @@ The static assets live in `public/`; no build step or backend database is requir
 
 ## Existing site review
 
-On December 8, 2026, `https://loida.casillas.com` timed out from the development environment. The separate public WordPress site at `https://loidacasillas.com/` had a logo, nature banner, Home/Sample Page/Resources navigation, and a Home heading with no substantive homepage content. The redesign adds an introduction, areas of support, background, approach, FAQ, contact, privacy, social metadata, sitemap, and a custom 404 page.
+The previous WordPress site at `https://loidacasillas.com/` had a logo, nature banner, Home/Sample Page/Resources navigation, and a Home heading with no substantive homepage content. The redesign adds an introduction, areas of support, background, approach, FAQ, contact, privacy, social metadata, sitemap, and a custom 404 page.

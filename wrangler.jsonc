@@ -4,6 +4,11 @@
   "account_id": "54e5cb8c2066084f27e65ea99836e6a0",
   "compatibility_date": "2026-12-08",
   "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "loidacasillas.com/*", "zone_name": "loidacasillas.com" },
+    { "pattern": "www.loidacasillas.com/*", "zone_name": "loidacasillas.com" }
+  ],
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page",
